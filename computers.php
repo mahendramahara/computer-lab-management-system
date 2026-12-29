@@ -171,7 +171,7 @@ if ($status !== '') {
                 <strong class="computers-code"><?= e($pc['computer_code']) ?></strong>
                 <small class="computers-lab"><?= e($pc['lab_name']) ?></small>
                 <?php if (!empty($pc['processor']) || !empty($pc['ram'])): ?>
-                    <small style="font-size: 11px; color: #94a3b8; display: block; margin-top: -2px;">
+                    <small class="computers-specs">
                         <?= e($pc['processor'] ?? '') ?><?= !empty($pc['ram']) ? ' &bull; ' . e($pc['ram']) : '' ?>
                     </small>
                 <?php endif; ?>

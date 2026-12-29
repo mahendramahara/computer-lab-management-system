@@ -24,7 +24,7 @@ $message = $_SESSION['flash_message'] ?? '';
 $type    = $_SESSION['flash_type'] ?? 'danger';
 unset($_SESSION['flash_message'], $_SESSION['flash_type']);
 
-// ── Handle Actions Directly at the Top of this File ─────────────
+// Handle form actions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $task = $_POST['task'] ?? '';
     $id   = (int) ($_POST['maintenance_id'] ?? 0);
@@ -244,8 +244,8 @@ $filters = array_filter(['status' => $statusFilter, 'search' => $search]);
                         <td style="color: #94a3b8; font-weight: 600;">#<?= str_pad($offset + $idx + 1, 3, '0', STR_PAD_LEFT) ?></td>
                         <td><strong><?= htmlspecialchars($r['computer_code']) ?></strong></td>
                         <td>
-                            <strong style="color: #0f1b3d;"><?= htmlspecialchars($r['problem_description']) ?></strong>
-                            <small style="display: block; color: #64748b;"><?= htmlspecialchars($r['component']) ?> (<?= ucfirst($r['maintenance_type']) ?>)</small>
+                            <strong><?= htmlspecialchars($r['problem_description']) ?></strong>
+                            <small style="display: block; color: var(--muted);"><?= htmlspecialchars($r['component']) ?> (<?= ucfirst($r['maintenance_type']) ?>)</small>
                         </td>
                         <td>
                             <span class="truncate-cell" title="<?= htmlspecialchars($descText) ?>">

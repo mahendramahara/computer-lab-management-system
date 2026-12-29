@@ -18,7 +18,7 @@ $activePage = 'notifications';
 $pageCss    = 'notifications';
 $pageJs     = 'notifications';
 
-// ── Handle Actions (Mark as Read / Mark All as Read) ──────────
+// Handle mark-as-read actions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
 
@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// ── Fetch Notifications ───────────────────────────────────────
+// Fetch notifications
 $notifications = [];
 $unreadCount   = 0;
 $labCount      = 0;

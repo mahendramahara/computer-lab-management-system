@@ -1,6 +1,6 @@
 <?php
-// ── Bootstrap ─────────────────────────────────────────────────
-require_once __DIR__ . '/config/db.php';   // loads session, cookies, DB, DEV_MODE
+// Start session and load database
+require_once __DIR__ . '/config/db.php';
 
 // If already logged in via session or cookie, redirect immediately
 if (isset($_SESSION['user'])) {
@@ -12,7 +12,7 @@ if (isset($_SESSION['user'])) {
     exit;
 }
 
-// ── DEV_MODE auto-login (Un-comment the block below for instant auto-login) ──
+// Optional development auto-login
 /*
 if (defined('DEV_MODE') && DEV_MODE === true && !isset($_SESSION['user'])) {
     $devUsername = DEV_USERNAME;
@@ -43,7 +43,7 @@ if (defined('DEV_MODE') && DEV_MODE === true && !isset($_SESSION['user'])) {
 }
 */
 
-// ── Handle Login Form Submission ──────────────────────────────
+// Handle login form submission
 $loginError = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
@@ -104,8 +104,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <!-- Page Specific Stylesheet -->
-    <link rel="stylesheet" href="assets/css/login.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
 </head>
 <body class="login-body">
 

@@ -1,35 +1,31 @@
-/* ============== Root Variables =============== */
+/* Admin theme variables */
 :root {
-    --primary: #1d63e8;
-    --primary-dark: #0b2a5b;
-    --primary-soft: #e8f0fe;
-    --purple: #6d4aff;
-    --purple-soft: #efe9fd;
-    --bg: #f4f7fb;
+    --primary: #255d63;
+    --primary-hover: #1d4a4f;
+    --primary-dark: #23272a;
+    --primary-soft: #eaf2f2;
+    --info: #4a555e;
+    --info-soft: #eef0f2;
+    --bg: #f5f5f2;
     --white: #ffffff;
-    --text: #0f1b3d;
-    --muted: #64748b;
-    --border: #e3e8f0;
-    --success: #16a34a;
-    --success-soft: #e7f6ec;
-    --warning: #d97706;
-    --warning-soft: #fff3dc;
-    --danger: #dc2626;
-    --danger-soft: #fde8e8;
-    --radius: 10px;
-    --shadow: 0 2px 8px rgba(15, 27, 61, 0.06);
+    --text: #222526;
+    --muted: #5e6466;
+    --border: #dde0dc;
+    --success: #2e7d32;
+    --success-soft: #eaf5eb;
+    --warning: #9e5806;
+    --warning-soft: #fdf3e3;
+    --danger: #b02a2a;
+    --danger-soft: #fbeaea;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 
-    /* Admin layout */
-    --sidebar-width: 260px;
-    --sidebar-bg: #0e3489;
-    --sidebar-bg-end: #0b2a5b;
-    --sidebar-text: rgba(255, 255, 255, 0.85);
-    --sidebar-hover: rgba(255, 255, 255, 0.08);
-    --header-height: 72px;
+    --sidebar-width: 245px;
+    --sidebar-bg: #23272a;
+    --header-height: 68px;
 }
 
-
-/* ============== Reset Style =============== */
+/* Base reset */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -38,27 +34,10 @@
 
 html {
     overflow-y: scroll;
-    scrollbar-gutter: stable;
-}
-
-/* Custom sleek scrollbar for Webkit browsers */
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-::-webkit-scrollbar-track {
-    background: #f1f5f9;
-}
-::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
 }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
+    font-family: 'Segoe UI', system-ui, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     font-size: 14px;
@@ -78,8 +57,7 @@ small {
     color: var(--muted);
 }
 
-
-/* ============== Card Style =============== */
+/* Cards */
 .card {
     background: var(--white);
     border: 1px solid var(--border);
@@ -94,29 +72,28 @@ small {
     align-items: center;
     margin-bottom: 14px;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .card-title i {
-    margin-right: 8px;
+    margin-right: 6px;
     color: var(--primary);
 }
 
 .card-title a {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--primary);
 }
 
-
-/* ============== Button Style =============== */
+/* Buttons */
 .btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 18px;
-    border: 0;
-    border-radius: 8px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
     font: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -125,12 +102,17 @@ small {
 }
 
 .btn:hover {
-    opacity: 0.9;
+    background: var(--primary-hover);
 }
 
 .btn-light {
-    background: var(--primary-soft);
-    color: var(--primary);
+    background: var(--white);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.btn-light:hover {
+    background: var(--bg);
 }
 
 .btn-danger {
@@ -143,90 +125,95 @@ small {
     font-size: 13px;
 }
 
-
-/* ============== Badge Style =============== */
+/* Badges */
 .badge {
     display: inline-block;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     white-space: nowrap;
 }
 
-.badge-pending {
+.badge-pending,
+.badge-warning {
     background: var(--warning-soft);
     color: var(--warning);
 }
 
-.badge-in_progress {
+.badge-in_progress,
+.badge-primary {
     background: var(--primary-soft);
     color: var(--primary);
 }
 
-.badge-under_review {
-    background: var(--purple-soft);
-    color: var(--purple);
+.badge-under_review,
+.badge-purple {
+    background: var(--info-soft);
+    color: var(--info);
 }
 
-.badge-resolved {
+.badge-resolved,
+.badge-success {
     background: var(--success-soft);
     color: var(--success);
 }
 
-.badge-rejected {
+.badge-rejected,
+.badge-danger {
     background: var(--danger-soft);
     color: var(--danger);
 }
 
-
-/* ============== Alert Style =============== */
+/* Alerts */
 .alert {
     padding: 12px 16px;
-    border-radius: 8px;
+    border: 1px solid transparent;
+    border-radius: 6px;
     margin-bottom: 16px;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .alert-success {
     background: var(--success-soft);
+    border-color: #c6e6c9;
     color: var(--success);
 }
 
 .alert-danger {
     background: var(--danger-soft);
+    border-color: #efc7c7;
     color: var(--danger);
 }
 
-
-/* ============== Form Style =============== */
+/* Forms */
 .form-group {
-    margin-bottom: 16px;
+    margin-bottom: 15px;
 }
 
 .form-group label {
     display: block;
     font-weight: 600;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
 }
 
 .form-control {
     width: 100%;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 6px;
     font: inherit;
     background: var(--white);
     color: var(--text);
 }
 
 .form-control:focus {
-    outline: 2px solid var(--primary-soft);
+    outline: none;
     border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-soft);
 }
 
-
-/* ============== Table Style =============== */
+/* Tables */
 .table-wrap {
     overflow-x: auto;
 }
@@ -238,21 +225,30 @@ table {
 
 th,
 td {
-    padding: 11px 10px;
+    padding: 10px;
     text-align: left;
     border-bottom: 1px solid var(--border);
     vertical-align: middle;
 }
 
 th {
-    font-size: 12px;
+    font-size: 11.5px;
     text-transform: uppercase;
     color: var(--muted);
     letter-spacing: 0.4px;
 }
 
-.empty-text {
+.empty-text,
+.empty-cell {
     text-align: center;
     color: var(--muted);
     padding: 24px;
 }
+
+/* Helper classes */
+.text-primary { color: var(--primary); }
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-danger  { color: var(--danger); }
+.text-muted   { color: var(--muted); }
+.text-center  { text-align: center; }

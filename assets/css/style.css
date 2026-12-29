@@ -1,4 +1,4 @@
-/* ============== Layout Style =============== */
+/* Layout */
 .layout {
     display: flex;
     min-height: 100vh;
@@ -17,8 +17,7 @@
     padding: 24px 28px;
 }
 
-
-/* ============== Sidebar Style =============== */
+/* Sidebar */
 .sidebar {
     position: fixed;
     top: 0;
@@ -29,103 +28,98 @@
     color: var(--white);
     display: flex;
     flex-direction: column;
-    padding: 22px 14px 14px;
+    padding: 20px 14px 14px;
     z-index: 20;
-    transition: transform 0.25s;
+    transition: transform 0.2s;
 }
 
 .sidebar-brand {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 0 8px 28px;
+    padding: 0 6px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 14px;
 }
 
 .sidebar-logo {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
     background: var(--primary);
     display: grid;
     place-items: center;
-    font-size: 20px;
-    object-fit: cover;
-}
-
-.sidebar-brand h2 {
     font-size: 18px;
-    line-height: 1.2;
+    flex-shrink: 0;
 }
 
-.sidebar-brand p {
-    font-size: 14px;
+.sidebar-brand-name {
+    font-size: 14.5px;
     font-weight: 600;
+    line-height: 1.3;
+    color: var(--white);
 }
 
 .sidebar-menu a {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 13px 16px;
-    border-radius: 10px;
-    color: #dbe6ff;
-    margin-bottom: 8px;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 4px;
     font-weight: 500;
 }
 
 .sidebar-menu a i {
-    width: 20px;
+    width: 18px;
     text-align: center;
-    font-size: 16px;
+    font-size: 15px;
 }
 
 .sidebar-menu a:hover {
     background: rgba(255, 255, 255, 0.08);
+    color: var(--white);
 }
 
 .sidebar-menu a.active {
     background: var(--primary);
     color: var(--white);
-    box-shadow: 0 4px 12px rgba(29, 99, 232, 0.4);
 }
 
 .sidebar-building {
     flex: 1;
-    margin: 16px -14px 0;
-    opacity: 0.35;
-    background:
-        linear-gradient(to bottom, var(--primary-dark), transparent 40%),
-        url('../images/campus-building-faded.jpg') center bottom / cover;
 }
 
 .sidebar-help {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: var(--radius);
-    padding: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 6px;
+    padding: 12px;
     display: flex;
-    gap: 12px;
+    gap: 10px;
     align-items: center;
     font-size: 12px;
+    color: rgba(255, 255, 255, 0.82);
 }
 
 .sidebar-help > i {
-    font-size: 24px;
+    font-size: 20px;
 }
 
 .sidebar-help strong {
     display: block;
-    font-size: 14px;
+    font-size: 13px;
+    color: var(--white);
 }
 
-
-/* ============== Header Style =============== */
+/* Header */
 .topbar {
     background: var(--white);
     border-bottom: 1px solid var(--border);
-    padding: 14px 28px;
+    padding: 12px 28px;
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 20px;
     position: sticky;
     top: 0;
     z-index: 10;
@@ -145,19 +139,19 @@
 }
 
 .topbar-title h1 {
-    font-size: 22px;
+    font-size: 18px;
     line-height: 1.2;
 }
 
 .topbar-title p {
-    color: var(--primary-dark);
-    font-size: 15px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .topbar-bell {
     position: relative;
     color: var(--text);
-    font-size: 20px;
+    font-size: 18px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -168,8 +162,8 @@
     position: absolute;
     top: -2px;
     right: -3px;
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--danger);
     border: 2px solid var(--white);
@@ -179,32 +173,33 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     cursor: pointer;
     user-select: none;
 }
 
 .topbar-avatar {
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     object-fit: cover;
+    border: 1px solid var(--border);
 }
 
 .topbar-info strong {
     display: block;
     line-height: 1.2;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .topbar-info small {
-    font-size: 13px;
-    color: var(--text);
+    font-size: 12px;
+    color: var(--muted);
 }
 
 .topbar-arrow {
-    font-size: 12px;
-    margin-left: 4px;
+    font-size: 11px;
+    color: var(--muted);
 }
 
 .topbar-dropdown {
@@ -212,11 +207,11 @@
     position: absolute;
     top: 120%;
     right: 0;
-    min-width: 160px;
+    min-width: 170px;
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    box-shadow: var(--shadow);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     overflow: hidden;
 }
 
@@ -224,21 +219,21 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 12px 16px;
+    padding: 10px 14px;
+    font-size: 13px;
 }
 
 .topbar-dropdown a:hover {
-    background: var(--primary-soft);
+    background: var(--bg);
 }
 
 .topbar-user.open .topbar-dropdown {
     display: block;
 }
 
-
-/* ============== Footer Style =============== */
+/* Footer */
 .footer {
-    padding: 16px 28px;
+    padding: 14px 28px;
     border-top: 1px solid var(--border);
     background: var(--white);
     color: var(--muted);
@@ -249,153 +244,124 @@
     gap: 6px;
 }
 
-
-/* ============== Index Hero Style =============== */
+/* Dashboard hero */
 .index-hero {
-    border-radius: 14px;
-    padding: 40px 36px;
+    border-radius: var(--radius);
+    padding: 28px 32px;
     color: var(--white);
     display: flex;
     align-items: center;
-    gap: 26px;
-    margin-bottom: 22px;
+    gap: 20px;
+    margin-bottom: 20px;
     background:
-        linear-gradient(90deg, rgba(11, 42, 91, 0.96) 25%, rgba(11, 42, 91, 0.55)),
+        linear-gradient(90deg, rgba(30, 36, 36, 0.88) 30%, rgba(30, 36, 36, 0.62)),
         url('../images/campus-banner.jpg') center / cover;
 }
 
 .index-hero-icon {
-    width: 78px;
-    height: 78px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     display: grid;
     place-items: center;
-    font-size: 34px;
+    font-size: 26px;
     flex-shrink: 0;
 }
 
 .index-hero-tag {
     display: inline-block;
-    background: rgba(255, 255, 255, 0.18);
-    padding: 4px 14px;
-    border-radius: 20px;
     font-size: 12px;
-    margin-bottom: 10px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 6px;
 }
 
 .index-hero h2 {
-    font-size: 32px;
+    font-size: 26px;
     line-height: 1.2;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
 }
 
 .index-hero p {
-    max-width: 420px;
-    opacity: 0.92;
-    font-size: 15px;
+    max-width: 480px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 14px;
 }
 
-
-/* ============== Index Stats Style =============== */
+/* Stat cards */
 .index-stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-bottom: 22px;
+    gap: 16px;
+    margin-bottom: 20px;
 }
 
 .index-stat {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 18px;
+    padding: 16px 18px;
     border-radius: var(--radius);
-    background: var(--tone-soft);
-    border: 1px solid var(--tone-soft);
+    background: var(--white);
+    border: 1px solid var(--border);
     box-shadow: var(--shadow);
 }
 
 .index-stat-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: var(--tone-icon);
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: var(--tone-soft);
     color: var(--tone);
     display: grid;
     place-items: center;
-    font-size: 20px;
+    font-size: 18px;
+    flex-shrink: 0;
 }
 
 .index-stat span {
     display: block;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--muted);
 }
 
 .index-stat strong {
-    font-size: 28px;
-    line-height: 1.1;
+    font-size: 24px;
+    line-height: 1.15;
 }
 
-.index-stat-primary {
-    --tone: var(--primary);
-    --tone-soft: var(--primary-soft);
-    --tone-icon: #d6e4fc;
-}
+.index-stat-primary { --tone: var(--primary); --tone-soft: var(--primary-soft); }
+.index-stat-success { --tone: var(--success); --tone-soft: var(--success-soft); }
+.index-stat-warning { --tone: var(--warning); --tone-soft: var(--warning-soft); }
+.index-stat-danger  { --tone: var(--danger);  --tone-soft: var(--danger-soft); }
 
-.index-stat-success {
-    --tone: var(--success);
-    --tone-soft: var(--success-soft);
-    --tone-icon: #cdeed7;
-}
-
-.index-stat-warning {
-    --tone: var(--warning);
-    --tone-soft: var(--warning-soft);
-    --tone-icon: #fde6b5;
-}
-
-.index-stat-danger {
-    --tone: var(--danger);
-    --tone-soft: var(--danger-soft);
-    --tone-icon: #f9cccc;
-}
-
-
-/* ============== Index Grid Style =============== */
+/* Dashboard grid */
 .index-grid {
     display: grid;
     grid-template-columns: 1.55fr 1fr;
-    gap: 22px;
-    margin-bottom: 22px;
+    gap: 20px;
+    margin-bottom: 20px;
 }
 
-.index-title-icon {
-    color: var(--primary);
-    margin-right: 6px;
-}
-
-
-/* ============== Index Lab Availability Style =============== */
+/* Lab availability list */
 .index-lab {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 14px 0;
+    gap: 12px;
+    padding: 13px 0;
     border-top: 1px solid var(--border);
 }
 
 .index-lab-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    background: var(--primary-soft);
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    background: var(--bg);
     color: var(--primary);
     display: grid;
     place-items: center;
-    font-size: 17px;
+    font-size: 16px;
 }
 
 .index-lab-name {
@@ -409,28 +375,37 @@
 
 .index-lab-total {
     font-size: 13px;
-    margin-right: 10px;
+    color: var(--muted);
+    margin-right: 8px;
 }
 
-
-/* ============== Index Quick Actions Style =============== */
+/* Quick actions */
 .index-action {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 14px;
-    border-radius: var(--radius);
-    margin-bottom: 14px;
+    gap: 12px;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 12px;
+    background: var(--white);
+    color: var(--text);
+}
+
+.index-action:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
 }
 
 .index-action-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.7);
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
     display: grid;
     place-items: center;
-    font-size: 17px;
+    font-size: 16px;
 }
 
 .index-action-text {
@@ -442,33 +417,17 @@
     display: block;
 }
 
-.index-action-text strong {
-    color: var(--text);
-}
-
-.index-action-blue {
-    background: var(--primary-soft);
-    color: var(--primary);
-}
-
-.index-action-purple {
-    background: var(--purple-soft);
-    color: var(--purple);
-}
-
-
-/* ============== Index Notifications Style =============== */
+/* Notifications list */
 .index-notice {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 13px 0;
+    padding: 12px 0;
     border-top: 1px solid var(--border);
 }
 
 .index-notice p {
     flex: 1;
-    font-weight: 600;
     font-size: 13px;
 }
 
@@ -483,48 +442,29 @@
 }
 
 .index-notice-time {
-    background: var(--bg);
     color: var(--muted);
     font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 6px;
     white-space: nowrap;
 }
 
-.index-notice-info {
-    background: var(--primary-soft);
-    color: var(--primary);
-}
+.index-notice-info    { background: var(--info-soft);    color: var(--info); }
+.index-notice-success { background: var(--success-soft); color: var(--success); }
+.index-notice-warning { background: var(--warning-soft); color: var(--warning); }
+.index-notice-danger  { background: var(--danger-soft);  color: var(--danger); }
 
-.index-notice-success {
-    background: var(--success-soft);
-    color: var(--success);
-}
-
-.index-notice-warning {
-    background: var(--warning-soft);
-    color: var(--warning);
-}
-
-.index-notice-danger {
-    background: var(--danger-soft);
-    color: var(--danger);
-}
-
-
-/* ============== Index Status Overview Style =============== */
+/* Status donut */
 .index-status {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 20px;
     flex-wrap: wrap;
     border-top: 1px solid var(--border);
-    padding-top: 18px;
+    padding-top: 16px;
 }
 
 .index-donut {
-    width: 140px;
-    height: 140px;
+    width: 134px;
+    height: 134px;
     border-radius: 50%;
     display: grid;
     place-items: center;
@@ -537,8 +477,8 @@
 }
 
 .index-donut div {
-    width: 98px;
-    height: 98px;
+    width: 92px;
+    height: 92px;
     border-radius: 50%;
     background: var(--white);
     display: flex;
@@ -548,7 +488,7 @@
 }
 
 .index-donut strong {
-    font-size: 26px;
+    font-size: 24px;
     line-height: 1.1;
 }
 
@@ -558,14 +498,14 @@
 
 .index-legend {
     flex: 1;
-    min-width: 190px;
+    min-width: 180px;
 }
 
 .index-legend li {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-size: 13px;
 }
 
@@ -579,65 +519,46 @@
     border-radius: 50%;
 }
 
-.index-dot-success {
-    background: var(--success);
-}
+.index-dot-success { background: var(--success); }
+.index-dot-warning { background: var(--warning); }
+.index-dot-danger  { background: var(--danger); }
 
-.index-dot-warning {
-    background: #f5b82e;
-}
-
-.index-dot-danger {
-    background: var(--danger);
-}
-
-
-/* ============== Responsive Style =============== */
+/* Responsive */
 @media (max-width: 992px) {
     .sidebar {
         transform: translateX(-100%);
     }
-
     .sidebar.open {
         transform: translateX(0);
     }
-
     .layout-main {
         margin-left: 0;
     }
-
     .topbar {
         padding: 12px 16px;
-        gap: 14px;
+        gap: 12px;
     }
-
     .topbar-toggle {
         display: block;
     }
-
     .topbar-info,
     .topbar-arrow {
         display: none;
     }
-
     .content {
         padding: 16px;
     }
-
     .index-stats {
         grid-template-columns: repeat(2, 1fr);
     }
-
     .index-grid {
         grid-template-columns: 1fr;
     }
-
     .index-hero {
-        padding: 26px 22px;
+        padding: 22px;
     }
-
     .index-hero h2 {
-        font-size: 25px;
+        font-size: 22px;
     }
 }
 
@@ -645,19 +566,15 @@
     .index-stats {
         grid-template-columns: 1fr;
     }
-
     .index-hero-icon {
         display: none;
     }
-
     .topbar-title h1 {
-        font-size: 16px;
+        font-size: 15px;
     }
-
     .topbar-title p {
         display: none;
     }
-
     .index-lab {
         flex-wrap: wrap;
     }

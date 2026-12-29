@@ -19,10 +19,7 @@ if ($_SESSION['user']['role'] == 'student') {
 
     <div class="sidebar-brand">
         <div class="sidebar-logo"><i class="fa-solid fa-graduation-cap"></i></div>
-        <div>
-            <h2>Mahendra</h2>
-            <p>Multiple Campus</p>
-        </div>
+        <div class="sidebar-brand-name">Mahendra Multiple Campus</div>
     </div>
 
     <nav class="sidebar-menu">

@@ -150,8 +150,8 @@ try {
                 <span class="badge badge-success"><i class="fa-solid fa-check"></i> Operational</span>
             </div>
 
-            <div style="margin-top: 10px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 12px; color: #64748b; line-height: 1.5;">
-                <i class="fa-solid fa-shield-halved" style="color: #1d63e8;"></i>
+            <div style="margin-top: 10px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; font-size: 12px; color: var(--muted); line-height: 1.5;">
+                <i class="fa-solid fa-shield-halved text-primary"></i>
                 Session and cookie authentication is active. Only users with the <code>admin</code> or <code>lab_assistant</code> roles are permitted to access administrative tools.
             </div>
         </div>

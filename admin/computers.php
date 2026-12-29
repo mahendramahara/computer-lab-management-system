@@ -19,7 +19,7 @@ $message = $_SESSION['flash_message'] ?? '';
 $type    = $_SESSION['flash_type'] ?? 'danger';
 unset($_SESSION['flash_message'], $_SESSION['flash_type']);
 
-// ── Handle Actions Directly at the Top of this File ─────────────
+// Handle form actions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $task     = $_POST['task'] ?? '';
     $id       = (int) ($_POST['computer_id'] ?? 0);

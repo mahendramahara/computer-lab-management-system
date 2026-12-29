@@ -1,36 +1,34 @@
-/* ============== Header Row =============== */
+/* Header row */
 .notifications-header-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
 }
 
-/* ============== Tabs =============== */
+/* Filter tabs */
 .notifications-tabs {
     display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 16px;
     overflow-x: auto;
-    padding-bottom: 4px;
 }
 
 .notifications-tab {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
+    gap: 6px;
+    padding: 7px 14px;
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: 6px;
     background: var(--white);
     color: var(--muted);
     font: inherit;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s ease;
     white-space: nowrap;
 }
 
@@ -43,11 +41,10 @@
     background: var(--primary);
     border-color: var(--primary);
     color: var(--white);
-    box-shadow: 0 2px 8px rgba(29, 99, 232, 0.3);
 }
 
 .notifications-pill {
-    padding: 2px 7px;
+    padding: 1px 7px;
     border-radius: 10px;
     font-size: 11px;
     background: var(--bg);
@@ -55,75 +52,48 @@
 }
 
 .notifications-tab.active .notifications-pill {
-    background: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.22);
     color: var(--white);
 }
 
-/* ============== List & Items =============== */
+/* Notification list */
 .notifications-list {
-    padding: 6px 14px;
+    padding: 4px 16px;
 }
 
 .notifications-item {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
-    padding: 16px 10px;
+    gap: 14px;
+    padding: 14px 8px;
     border-bottom: 1px solid var(--border);
-    transition: background-color 0.2s ease;
-    border-radius: 8px;
 }
 
 .notifications-item:last-child {
     border-bottom: none;
 }
 
-.notifications-item:hover {
-    background: rgba(244, 247, 251, 0.6);
-}
-
 .notifications-item.unread {
     background: var(--primary-soft);
-    border-left: 3px solid var(--primary);
+    border-radius: 6px;
 }
 
-.notifications-item.unread:hover {
-    background: #dfeafc;
-}
-
-/* ============== Icons =============== */
 .notifications-icon {
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 17px;
+    font-size: 15px;
     flex-shrink: 0;
 }
 
-.notif-icon-danger {
-    background: var(--danger-soft);
-    color: var(--danger);
-}
+.notif-icon-danger  { background: var(--danger-soft);  color: var(--danger); }
+.notif-icon-warning { background: var(--warning-soft); color: var(--warning); }
+.notif-icon-success { background: var(--success-soft); color: var(--success); }
+.notif-icon-info    { background: var(--info-soft);    color: var(--info); }
 
-.notif-icon-warning {
-    background: var(--warning-soft);
-    color: var(--warning);
-}
-
-.notif-icon-success {
-    background: var(--success-soft);
-    color: var(--success);
-}
-
-.notif-icon-info {
-    background: var(--primary-soft);
-    color: var(--primary);
-}
-
-/* ============== Content =============== */
 .notifications-content {
     flex: 1;
     min-width: 0;
@@ -132,38 +102,30 @@
 .notifications-meta {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 6px;
+    gap: 10px;
+    margin-bottom: 4px;
     flex-wrap: wrap;
 }
 
 .notifications-time {
     font-size: 12px;
     color: var(--muted);
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
 }
 
 .notifications-message {
     font-size: 14px;
-    color: var(--text);
-    font-weight: 500;
-    line-height: 1.5;
 }
 
-/* ============== Actions =============== */
 .notifications-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-shrink: 0;
-    padding-top: 4px;
 }
 
 .notifications-dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--primary);
 }
@@ -171,7 +133,6 @@
 .notifications-read-check {
     color: var(--muted);
     font-size: 13px;
-    opacity: 0.6;
 }
 
 .btn-mark-read {
@@ -179,13 +140,11 @@
     font-size: 11px;
 }
 
-/* ============== Responsive =============== */
 @media (max-width: 650px) {
     .notifications-item {
         flex-direction: column;
-        gap: 10px;
+        gap: 8px;
     }
-
     .notifications-actions {
         align-self: flex-end;
     }

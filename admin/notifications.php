@@ -123,23 +123,23 @@ try {
                     default   => 'fa-circle-info'
                 };
                 $bgClass = match($n['type']) {
-                    'danger'  => 'background: #fde8e8; color: #dc2626;',
-                    'warning' => 'background: #fff3dc; color: #d97706;',
-                    'success' => 'background: #e7f6ec; color: #16a34a;',
-                    default   => 'background: #e8f0fe; color: #1d63e8;'
+                    'danger'  => 'background: var(--danger-soft); color: var(--danger);',
+                    'warning' => 'background: var(--warning-soft); color: var(--warning);',
+                    'success' => 'background: var(--success-soft); color: var(--success);',
+                    default   => 'background: var(--primary-soft); color: var(--primary);'
                 };
                 ?>
-                <li style="display: flex; align-items: flex-start; gap: 16px; padding: 16px 8px; border-bottom: 1px solid #edf2f7; <?= $isUnread ? 'background: #f8fbff; border-radius: 8px;' : '' ?>">
-                    <div style="width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; <?= $bgClass ?>">
+                <li style="display: flex; align-items: flex-start; gap: 16px; padding: 14px 8px; border-bottom: 1px solid var(--border); <?= $isUnread ? 'background: var(--primary-soft); border-radius: 6px;' : '' ?>">
+                    <div style="width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; <?= $bgClass ?>">
                         <i class="fa-solid <?= $iconClass ?>"></i>
                     </div>
 
                     <div style="flex: 1;">
                         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
                             <?php if ($isUnread): ?>
-                                <span style="width: 8px; height: 8px; border-radius: 50%; background: #1d63e8; display: inline-block;"></span>
+                                <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--primary); display: inline-block;"></span>
                             <?php endif; ?>
-                            <strong style="color: #0f1b3d; font-size: 14px;"><?= htmlspecialchars($n['message']) ?></strong>
+                            <strong style="color: var(--text); font-size: 14px;"><?= htmlspecialchars($n['message']) ?></strong>
                             <?php if ($n['lab_name']): ?>
                                 <span class="badge badge-primary"><?= htmlspecialchars($n['lab_name']) ?></span>
                             <?php endif; ?>
@@ -176,7 +176,7 @@ try {
         <input type="hidden" name="action" value="broadcast">
 
         <div class="card-title">
-            <span><i class="fa-solid fa-bullhorn" style="color: #1d63e8;"></i> New Campus Announcement</span>
+            <span><i class="fa-solid fa-bullhorn text-primary"></i> New Campus Announcement</span>
             <button type="button" class="btn btn-light btn-sm" id="closeBroadcastBtn"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
@@ -200,7 +200,7 @@ try {
             <div class="form-group">
                 <label for="b_type">Severity Level</label>
                 <select name="type" id="b_type" class="form-control">
-                    <option value="info">Info (Blue)</option>
+                    <option value="info">Info (General)</option>
                     <option value="warning">Warning / Maintenance (Orange)</option>
                     <option value="success">Success / Availability (Green)</option>
                     <option value="danger">Urgent / Alert (Red)</option>

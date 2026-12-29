@@ -1,5 +1,5 @@
 <?php
-// ── Bootstrap & Auth ──────────────────────────────────────────
+// Session, DB, and helper functions
 require_once __DIR__ . '/config/db.php';
 
 // Not logged in → login
@@ -15,11 +15,11 @@ if ($role === 'admin' || $role === 'lab_assistant') {
     exit;
 }
 
-// ── Page Setup ────────────────────────────────────────────────
+// Page setup
 $pageTitle  = 'Dashboard';
 $activePage = 'index';
 
-// ── Data: computer status counts ─────────────────────────────
+// Computer status counts
 $statusCounts = getRows($conn,
     "SELECT status, COUNT(*) AS total FROM computers GROUP BY status"
 );
@@ -32,22 +32,22 @@ $available        = $counts['available'];
 $underMaintenance = $counts['under_maintenance'];
 $outOfService     = $counts['out_of_service'];
 
-// ── Data: lab availability ────────────────────────────────────
+// Lab availability
 $labs = getRows($conn, "SELECT * FROM v_lab_availability ORDER BY lab_id");
 
-// ── Data: recent notifications ───────────────────────────────
+// Recent notifications
 $notifications = getRows($conn,
     "SELECT * FROM notifications ORDER BY created_at DESC LIMIT 5"
 );
 
-// ── Donut chart percentages ───────────────────────────────────
+// Donut chart percentages
 $availablePct   = $totalComputers ? round($available / $totalComputers * 100) : 0;
 $maintenancePct = $totalComputers ? round($underMaintenance / $totalComputers * 100) : 0;
 $outPct         = $totalComputers ? 100 - $availablePct - $maintenancePct : 0;
 $aStop          = $availablePct . '%';
 $mStop          = ($availablePct + $maintenancePct) . '%';
 
-// ── Helpers ───────────────────────────────────────────────────
+// Helpers
 function noticeClass(string $type): string {
     return match ($type) {
         'danger'  => 'index-notice-danger',
@@ -146,7 +146,7 @@ include __DIR__ . '/includes/header.php';
         <div class="card">
             <div class="card-title"><span>Quick Actions</span></div>
 
-            <a href="computers.php" class="index-action index-action-blue">
+            <a href="computers.php" class="index-action">
                 <div class="index-action-icon"><i class="fa-solid fa-desktop"></i></div>
                 <div class="index-action-text">
                     <strong>View All Computers</strong>
@@ -155,7 +155,7 @@ include __DIR__ . '/includes/header.php';
                 <i class="fa-solid fa-arrow-right"></i>
             </a>
 
-            <a href="report-issue.php" class="index-action index-action-purple">
+            <a href="report-issue.php" class="index-action">
                 <div class="index-action-icon"><i class="fa-solid fa-plus"></i></div>
                 <div class="index-action-text">
                     <strong>Report an Issue</strong>
@@ -172,8 +172,8 @@ include __DIR__ . '/includes/header.php';
 
         <div class="card">
             <div class="card-title">
-                <span><i class="fa-solid fa-bell" style="color: var(--primary); margin-right: 8px;"></i> Recent Lab Notifications</span>
-                <a href="notifications.php" style="font-size: 13px; font-weight: 600; color: var(--primary);">View All &rarr;</a>
+                <span><i class="fa-solid fa-bell icon-primary"></i> Recent Lab Notifications</span>
+                <a href="notifications.php">View All &rarr;</a>
             </div>
 
             <?php if (empty($notifications)): ?>

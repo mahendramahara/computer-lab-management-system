@@ -1,0 +1,163 @@
+/* Admin Login Page */
+body {
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.admin-login-wrapper {
+    width: 100%;
+    max-width: 410px;
+}
+
+.admin-login-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.admin-login-brand {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.admin-brand-icon-box {
+    width: 52px;
+    height: 52px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.admin-login-brand h2 {
+    font-size: 19px;
+    margin-bottom: 3px;
+}
+
+.admin-login-brand p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.admin-chip {
+    display: inline-block;
+    background: var(--info-soft);
+    color: var(--info);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-top: 8px;
+}
+
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.form-input-wrap {
+    position: relative;
+}
+
+.form-input-wrap i.input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+}
+
+.form-input {
+    width: 100%;
+    height: 42px;
+    padding: 9px 40px 9px 38px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    color: var(--text);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-soft);
+}
+
+.form-toggle-eye {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.form-options {
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.checkbox-label input {
+    accent-color: var(--primary);
+}
+
+.btn-submit {
+    width: 100%;
+    height: 42px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-submit:hover {
+    background: var(--primary-hover);
+}
+
+.portal-switch {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.portal-switch a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.portal-switch a:hover {
+    text-decoration: underline;
+}

@@ -18,7 +18,7 @@ $message = $_SESSION['flash_message'] ?? '';
 $type    = $_SESSION['flash_type'] ?? 'danger';
 unset($_SESSION['flash_message'], $_SESSION['flash_type']);
 
-// ── Handle Actions Directly at the Top of this File ─────────────
+// Handle form actions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $task   = $_POST['task'] ?? '';
     $userId = (int) ($_POST['user_id'] ?? 0);
@@ -131,7 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 require_once __DIR__ . '/includes/header.php';
 
-// ── Overview Statistics for User Management ───────────────────
+// Overview statistics
 $userStats = [
     'total'    => 0,
     'students' => 0,
@@ -355,7 +355,7 @@ $filters = array_filter(['role' => $roleFilter, 'status' => $statusFilter, 'sear
                                     <img src="<?= BASE_URL ?>uploads/profiles/<?= htmlspecialchars($u['profile_image']) ?>" 
                                          alt="Avatar" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid #e2e8f0;">
                                 <?php else: ?>
-                                    <span style="width: 34px; height: 34px; border-radius: 50%; background: #e8f0fe; color: #1d63e8; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px;">
+                                    <span style="width: 34px; height: 34px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px;">
                                         <?= strtoupper(substr($u['name'], 0, 1)) ?>
                                     </span>
                                 <?php endif; ?>

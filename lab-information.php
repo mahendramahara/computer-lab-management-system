@@ -121,7 +121,7 @@ try {
 
                 <div class="lab-information-foot">
                     <small><strong><?= $percent ?>%</strong> computers currently available</small>
-                    <div style="display: flex; gap: 8px;">
+                    <div class="lab-information-actions">
                         <a href="computers.php?lab=<?= $lab['id'] ?>" class="btn btn-light btn-sm">
                             <i class="fa-solid fa-desktop"></i> View Computers
                         </a>
@@ -138,8 +138,8 @@ try {
     <!-- Announcements -->
     <aside class="card lab-information-news">
         <div class="card-title">
-            <span><i class="fa-solid fa-bullhorn" style="color: var(--primary); margin-right: 6px;"></i> Announcements</span>
-            <a href="notifications.php" style="font-size: 13px; font-weight: 600; color: var(--primary);">View All &rarr;</a>
+            <span><i class="fa-solid fa-bullhorn icon-primary"></i> Announcements</span>
+            <a href="notifications.php">View All &rarr;</a>
         </div>
 
         <?php if (empty($announcements)): ?>

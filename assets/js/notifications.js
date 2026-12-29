@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var tabs = document.querySelectorAll('.notifications-tab');
     var items = document.querySelectorAll('.notifications-item');
 
-    // ── Filter Tabs ───────────────────────────────────────────
+    // Filter tabs
     tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
             var filter = this.dataset.filter;
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // ── Single Mark as Read (AJAX) ────────────────────────────
+    // Mark single notification as read (AJAX)
     document.querySelectorAll('.btn-mark-read').forEach(function (btn) {
         btn.addEventListener('click', function () {
             var notifId = this.dataset.id;

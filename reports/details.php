@@ -205,7 +205,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <div class="detail-info-item">
                         <small>Laboratory</small>
                         <strong>
-                            <i class="fa-solid fa-flask" style="color: var(--purple);"></i>
+                            <i class="fa-solid fa-flask icon-primary"></i>
                             <?= e($report['lab_name']) ?>
                         </strong>
                     </div>
@@ -236,14 +236,10 @@ require_once __DIR__ . '/../includes/header.php';
                     ?>
                     <div class="detail-description-box" style="margin-top: 18px;">
                         <label><i class="fa-solid fa-camera"></i> Attached Photo / Evidence</label>
-                        <div style="margin-top: 12px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #0f172a; text-align: center; position: relative;">
+                        <div class="detail-photo-wrap">
                             <a href="<?= e($imgSrc) ?>" target="_blank" title="Click to view full image in new tab">
-                                <img src="<?= e($imgSrc) ?>" alt="Fault Evidence Photo"
-                                     style="max-width: 100%; max-height: 380px; width: 100%; object-fit: contain; display: block; margin: 0 auto; background: #0b1120;">
+                                <img src="<?= e($imgSrc) ?>" alt="Fault Evidence Photo">
                             </a>
-                            <div style="position: absolute; bottom: 10px; right: 10px; background: rgba(15, 23, 42, 0.85); color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 11.5px; pointer-events: none;">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Full Image
-                            </div>
                         </div>
                     </div>
                 <?php endif; ?>
@@ -273,7 +269,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <div class="detail-info-item">
                         <small>Current Status</small>
                         <strong>
-                            <i class="fa-solid fa-arrows-rotate" style="color: var(--purple);"></i>
+                            <i class="fa-solid fa-arrows-rotate icon-primary"></i>
                             <?= e($curStatus) ?>
                         </strong>
                     </div>

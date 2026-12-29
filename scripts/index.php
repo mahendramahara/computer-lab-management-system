@@ -16,7 +16,7 @@ require_once __DIR__ . '/notifications_seeder.php';
 
 $isCli = php_sapi_name() === 'cli';
 
-// ── Automatic Execution ──────────────────────────────────────
+// Auto-execute all seeders
 $stats = [];
 $error = '';
 
@@ -32,32 +32,27 @@ try {
     $error = $e->getMessage();
 }
 
-// ── CLI Mode ─────────────────────────────────────────────────
+// CLI mode output
 if ($isCli) {
-    echo "============================================================\n";
-    echo "  Mahendra Multiple Campus — Master Database Seeder\n";
-    echo "============================================================\n\n";
+    echo "Mahendra Multiple Campus - Database Seeder\n\n";
 
     if ($error) {
         echo "[ERROR] Seeding failed: $error\n";
         exit(1);
     }
 
-    echo "✅ 1. Users: {$stats['users']['total']} records processed.\n";
-    echo "✅ 2. Labs: {$stats['labs']['total']} labs synchronized.\n";
-    echo "✅ 3. Computers: {$stats['computers']['total']} workstations processed.\n";
-    echo "✅ 4. Components: {$stats['components']['total_components']} hardware parts tracked.\n";
-    echo "✅ 5. Fault Reports: {$stats['fault_reports']['total_reports']} reports with photo attachments.\n";
-    echo "✅ 6. Maintenance: {$stats['maintenance']['total_maintenance']} repair/service records.\n";
-    echo "✅ 7. Notifications: {$stats['notifications']['total_notifications']} announcements.\n\n";
-
-    echo "============================================================\n";
-    echo "  [SUCCESS] All separate seeders executed automatically!\n";
-    echo "============================================================\n";
+    echo "[OK] Users: {$stats['users']['total']} records processed.\n";
+    echo "[OK] Labs: {$stats['labs']['total']} labs synchronized.\n";
+    echo "[OK] Computers: {$stats['computers']['total']} workstations processed.\n";
+    echo "[OK] Components: {$stats['components']['total_components']} hardware parts tracked.\n";
+    echo "[OK] Fault Reports: {$stats['fault_reports']['total_reports']} reports.\n";
+    echo "[OK] Maintenance: {$stats['maintenance']['total_maintenance']} records.\n";
+    echo "[OK] Notifications: {$stats['notifications']['total_notifications']} announcements.\n";
+    echo "\nDone.\n";
     exit(0);
 }
 
-// ── Web Interface Mode (Shown when visiting /scripts) ────────
+// Web mode output
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -68,15 +63,15 @@ if ($isCli) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --primary: #1d63e8;
-            --primary-dark: #0e1e38;
-            --bg: #f4f6fb;
+            --primary: #255d63;
+            --primary-dark: #23272a;
+            --bg: #f5f5f2;
             --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --success: #10b981;
-            --danger: #ef4444;
+            --text-main: #222526;
+            --text-muted: #5e6466;
+            --border: #dde0dc;
+            --success: #2e7d32;
+            --danger: #b02a2a;
         }
 
         * {
@@ -102,12 +97,11 @@ if ($isCli) {
         }
 
         .header-card {
-            background: linear-gradient(135deg, #0e1e38 0%, #1e3a8a 100%);
+            background: var(--primary-dark);
             color: #ffffff;
-            border-radius: 16px;
-            padding: 28px 32px;
-            margin-bottom: 24px;
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+            border-radius: 8px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -230,9 +224,9 @@ if ($isCli) {
         .seeder-icon {
             width: 38px;
             height: 38px;
-            border-radius: 8px;
-            background: #e0e7ff;
-            color: #4338ca;
+            border-radius: 6px;
+            background: #eaf2f2;
+            color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -243,12 +237,12 @@ if ($isCli) {
         .seeder-info strong {
             display: block;
             font-size: 13.5px;
-            color: #0f172a;
+            color: var(--text-main);
         }
 
         .seeder-info small {
             font-size: 12px;
-            color: #10b981;
+            color: var(--success);
             font-weight: 600;
         }
 
@@ -258,12 +252,12 @@ if ($isCli) {
             flex-wrap: wrap;
             margin-top: 20px;
             padding-top: 16px;
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid var(--border);
         }
 
         .quick-links-bar a {
             font-size: 13px;
-            color: #1d63e8;
+            color: var(--primary);
             text-decoration: none;
             font-weight: 600;
             display: inline-flex;

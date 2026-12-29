@@ -32,7 +32,7 @@ try {
     die('Database connection failed: ' . $e->getMessage());
 }
 
-// ── Cookie-based Auto-Login ("Remember Me") ────────────────────
+// Remember me cookie auto-login
 if (!isset($_SESSION['user'])) {
     $rememberId = 0;
     if (isset($_COOKIE['clms_admin_id'])) {
@@ -58,7 +58,7 @@ if (!isset($_SESSION['user'])) {
     }
 }
 
-// ── Session user attribute aliases ────────────────────────────
+// Session user aliases
 if (isset($_SESSION['user'])) {
     if (!isset($_SESSION['user']['full_name']) && isset($_SESSION['user']['name'])) {
         $_SESSION['user']['full_name'] = $_SESSION['user']['name'];
@@ -68,7 +68,7 @@ if (isset($_SESSION['user'])) {
     if (!isset($_SESSION['user_name'])) $_SESSION['user_name'] = $_SESSION['user']['name'];
 }
 
-// ── Standard Helper Functions ─────────────────────────────────
+// Helper functions
 function e($value) {
     return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
 }

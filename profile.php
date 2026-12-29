@@ -20,7 +20,7 @@ $message = $_SESSION['flash_message'] ?? '';
 $type    = $_SESSION['flash_type'] ?? 'info';
 unset($_SESSION['flash_message'], $_SESSION['flash_type']);
 
-// ── Handle Profile and Password Updates ────────────────────────
+// Handle profile and password updates
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
 
@@ -127,7 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// ── Load Current User and Report Statistics ───────────────────
+// Load current user and report statistics
 $user   = null;
 $counts = ['total' => 0, 'open' => 0, 'resolved' => 0];
 
@@ -285,7 +285,7 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
             </div>
 
-            <button type="submit" class="btn" style="background: var(--primary-dark);">
+            <button type="submit" class="btn btn-dark">
                 <i class="fa-solid fa-lock"></i> Update Password
             </button>
         </form>

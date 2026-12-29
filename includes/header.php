@@ -49,7 +49,7 @@
                          alt="Profile">
                 <?php else: ?>
                     <img class="topbar-avatar"
-                         src="https://ui-avatars.com/api/?name=<?= urlencode($user['full_name'] ?? $user['name'] ?? 'User') ?>&background=e8f0fe&color=1d63e8&bold=true"
+                         src="https://ui-avatars.com/api/?name=<?= urlencode($user['full_name'] ?? $user['name'] ?? 'User') ?>&background=eaf2f2&color=255d63&bold=true"
                          alt="Profile">
                 <?php endif; ?>
                 <div class="topbar-info">

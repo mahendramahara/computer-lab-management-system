@@ -9,7 +9,7 @@ function viewFaultPhoto(url, title) {
     if (!photoModal || !photoModalImg) return;
     photoModalImg.src = url;
     if (photoModalTitle && title) {
-        photoModalTitle.innerHTML = '<i class="fa-solid fa-camera" style="color: #1d63e8; margin-right: 6px;"></i> ' + title;
+        photoModalTitle.innerHTML = '<i class="fa-solid fa-camera text-primary" style="margin-right: 6px;"></i> ' + title;
     }
     photoModal.classList.add('open');
 }

@@ -8,17 +8,14 @@ $activePage = $activePage ?? '';
 
 $adminName      = $_SESSION['user']['name'] ?? ($_SESSION['user_name'] ?? 'Admin');
 $adminRole      = $currentUserRole === 'admin' ? 'Super Admin' : 'Lab Assistant';
-$pendingReports = 5;
-$unreadNotes    = 3;
+$pendingReports = 0;
+$unreadNotes    = 0;
 
 try {
-    $rCount = $conn->query("SELECT COUNT(*) FROM fault_reports WHERE status = 'pending'")->fetch_row()[0] ?? 0;
-    if ($rCount > 0) $pendingReports = (int)$rCount;
-
-    $nCount = $conn->query("SELECT COUNT(*) FROM notifications WHERE is_read = 0")->fetch_row()[0] ?? 0;
-    if ($nCount > 0) $unreadNotes = (int)$nCount;
+    $pendingReports = (int)($conn->query("SELECT COUNT(*) FROM fault_reports WHERE status = 'pending'")->fetch_row()[0] ?? 0);
+    $unreadNotes    = (int)($conn->query("SELECT COUNT(*) FROM notifications WHERE is_read = 0")->fetch_row()[0] ?? 0);
 } catch (mysqli_sql_exception $e) {
-    // Continue with default indicator counts
+    // Keep counts at 0 if query fails
 }
 ?>
 <!DOCTYPE html>

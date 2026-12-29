@@ -36,7 +36,7 @@ $message = $_SESSION['flash_message'] ?? '';
 $type    = $_SESSION['flash_type'] ?? 'danger';
 unset($_SESSION['flash_message'], $_SESSION['flash_type']);
 
-// ── Handle Actions Directly at the Top of this File ─────────────
+// Handle form actions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $task        = $_POST['task'] ?? '';
     $validStatus = ['pending', 'under_review', 'in_progress', 'resolved', 'rejected'];
@@ -394,11 +394,11 @@ $filters = array_filter(['status' => $statusFilter, 'priority' => $priorityFilte
                         </td>
                         <td><strong><?= htmlspecialchars($r['computer_code']) ?></strong></td>
                         <td style="max-width: 210px; width: 210px;">
-                            <strong style="color: #0f1b3d; display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px;"
+                            <strong style="color: var(--text); display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px;"
                                     title="<?= htmlspecialchars($r['issue_title']) ?>">
                                 <?= htmlspecialchars($r['issue_title']) ?>
                             </strong>
-                            <p style="font-size: 12px; color: #64748b; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px;"
+                            <p style="font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px;"
                                title="<?= htmlspecialchars($r['description']) ?>">
                                 <?= htmlspecialchars($r['description']) ?>
                             </p>
@@ -516,7 +516,7 @@ $filters = array_filter(['status' => $statusFilter, 'priority' => $priorityFilte
                 <div class="hardware-info-bar">
                     <div class="hardware-stat">
                         <small>Computer ID</small>
-                        <strong id="modal_pc_code" style="color: #1d63e8;">PC-014</strong>
+                        <strong id="modal_pc_code" class="text-primary">PC-014</strong>
                     </div>
                     <div class="hardware-stat">
                         <small>Laboratory</small>
@@ -583,7 +583,7 @@ $filters = array_filter(['status' => $statusFilter, 'priority' => $priorityFilte
             <button type="button" class="btn btn-light" id="modalCancelBtn">
                 <i class="fa-solid fa-xmark"></i> Close
             </button>
-            <button type="submit" class="btn btn-primary" style="background: #1d63e8;">
+            <button type="submit" class="btn">
                 <i class="fa-solid fa-floppy-disk"></i> Save Status Changes
             </button>
         </div>
@@ -596,7 +596,7 @@ $filters = array_filter(['status' => $statusFilter, 'priority' => $priorityFilte
         <input type="hidden" name="task" value="add_report">
 
         <div class="card-title">
-            <span><i class="fa-solid fa-plus-circle" style="color: #1d63e8;"></i> Log New Fault Report</span>
+            <span><i class="fa-solid fa-plus-circle text-primary"></i> Log New Fault Report</span>
             <button type="button" class="btn btn-light btn-sm" id="closeAddReportBtn"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
@@ -678,10 +678,10 @@ $filters = array_filter(['status' => $statusFilter, 'priority' => $priorityFilte
 <div class="labs-modal" id="photoModal">
     <div class="labs-dialog" style="max-width: 640px; text-align: center; padding: 22px;">
         <div class="card-title" style="margin-bottom: 14px;">
-            <span id="photoModalTitle"><i class="fa-solid fa-camera" style="color: #1d63e8;"></i> Fault Photo Evidence</span>
+            <span id="photoModalTitle"><i class="fa-solid fa-camera text-primary"></i> Fault Photo Evidence</span>
             <button type="button" class="btn btn-light btn-sm" id="closePhotoModal"><i class="fa-solid fa-xmark"></i></button>
         </div>
-        <div style="background: #0f172a; border-radius: 10px; overflow: hidden; max-height: 460px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+        <div style="background: var(--primary-dark); border-radius: 8px; overflow: hidden; max-height: 460px; display: flex; align-items: center; justify-content: center;">
             <img id="photoModalImg" src="" alt="Fault Photo" style="max-width: 100%; max-height: 460px; object-fit: contain;">
         </div>
     </div>

@@ -1,28 +1,28 @@
-/* ============== Root Variables =============== */
+/* Theme variables */
 :root {
-    --primary: #1d63e8;
-    --primary-dark: #0b2a5b;
-    --primary-soft: #e8f0fe;
-    --purple: #6d4aff;
-    --purple-soft: #efe9fd;
-    --bg: #f4f7fb;
+    --primary: #255d63;
+    --primary-hover: #1d4a4f;
+    --primary-dark: #23272a;
+    --primary-soft: #eaf2f2;
+    --info: #4a555e;
+    --info-soft: #eef0f2;
+    --bg: #f5f5f2;
     --white: #ffffff;
-    --text: #0f1b3d;
-    --muted: #64748b;
-    --border: #e3e8f0;
-    --success: #16a34a;
-    --success-soft: #e7f6ec;
-    --warning: #d97706;
-    --warning-soft: #fff3dc;
-    --danger: #dc2626;
-    --danger-soft: #fde8e8;
-    --radius: 10px;
-    --shadow: 0 2px 8px rgba(15, 27, 61, 0.06);
-    --sidebar-width: 250px;
+    --text: #222526;
+    --muted: #5e6466;
+    --border: #dde0dc;
+    --success: #2e7d32;
+    --success-soft: #eaf5eb;
+    --warning: #9e5806;
+    --warning-soft: #fdf3e3;
+    --danger: #b02a2a;
+    --danger-soft: #fbeaea;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --sidebar-width: 240px;
 }
 
-
-/* ============== Reset Style =============== */
+/* Base reset */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -31,27 +31,10 @@
 
 html {
     overflow-y: scroll;
-    scrollbar-gutter: stable;
-}
-
-/* Custom sleek scrollbar for Webkit browsers */
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-::-webkit-scrollbar-track {
-    background: #f1f5f9;
-}
-::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
 }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
+    font-family: 'Segoe UI', system-ui, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     font-size: 14px;
@@ -71,8 +54,7 @@ small {
     color: var(--muted);
 }
 
-
-/* ============== Card Style =============== */
+/* Cards */
 .card {
     background: var(--white);
     border: 1px solid var(--border);
@@ -82,8 +64,8 @@ small {
 }
 
 .card-title {
-    font-size: 17px;
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: 600;
     margin-bottom: 14px;
     display: flex;
     justify-content: space-between;
@@ -93,18 +75,21 @@ small {
 .card-title a {
     font-size: 13px;
     color: var(--primary);
-    font-weight: 600;
+    font-weight: 500;
 }
 
+.card-title a:hover {
+    text-decoration: underline;
+}
 
-/* ============== Button Style =============== */
+/* Buttons */
 .btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 18px;
-    border: 0;
-    border-radius: 8px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
     font: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -113,17 +98,36 @@ small {
 }
 
 .btn:hover {
-    opacity: 0.9;
+    background: var(--primary-hover);
 }
 
 .btn-light {
-    background: var(--primary-soft);
-    color: var(--primary);
+    background: var(--white);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.btn-light:hover {
+    background: var(--bg);
 }
 
 .btn-danger {
     background: var(--danger-soft);
     color: var(--danger);
+}
+
+.btn-danger:hover {
+    background: var(--danger);
+    color: var(--white);
+}
+
+.btn-dark {
+    background: var(--primary-dark);
+    color: var(--white);
+}
+
+.btn-dark:hover {
+    opacity: 0.92;
 }
 
 .btn-sm {
@@ -136,12 +140,11 @@ small {
     justify-content: center;
 }
 
-
-/* ============== Badge Style =============== */
+/* Badges */
 .badge {
     display: inline-block;
-    padding: 4px 10px;
-    border-radius: 20px;
+    padding: 3px 10px;
+    border-radius: 12px;
     font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
@@ -154,42 +157,52 @@ small {
 }
 
 .badge-maintenance,
-.badge-in_progress {
+.badge-in_progress,
+.badge-in_use {
     background: var(--warning-soft);
     color: var(--warning);
 }
 
-.badge-out_of_service {
+.badge-out_of_service,
+.badge-rejected {
     background: var(--danger-soft);
     color: var(--danger);
 }
 
-.badge-pending {
-    background: var(--primary-soft);
-    color: var(--primary);
+.badge-pending,
+.badge-under_review {
+    background: var(--info-soft);
+    color: var(--info);
 }
 
-
-/* ============== Alert Style =============== */
+/* Alerts */
 .alert {
     padding: 12px 16px;
-    border-radius: 8px;
+    border: 1px solid transparent;
+    border-radius: 6px;
     margin-bottom: 16px;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .alert-success {
     background: var(--success-soft);
+    border-color: #c6e6c9;
     color: var(--success);
 }
 
 .alert-danger {
     background: var(--danger-soft);
+    border-color: #efc7c7;
     color: var(--danger);
 }
 
+.alert-info {
+    background: var(--primary-soft);
+    border-color: #c8dada;
+    color: var(--primary);
+}
 
-/* ============== Form Style =============== */
+/* Forms */
 .form-group {
     margin-bottom: 16px;
 }
@@ -202,25 +215,25 @@ small {
 
 .form-control {
     width: 100%;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 6px;
     font: inherit;
     background: var(--white);
     color: var(--text);
 }
 
 .form-control:focus {
-    outline: 2px solid var(--primary-soft);
+    outline: none;
     border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-soft);
 }
 
 textarea.form-control {
     resize: vertical;
 }
 
-
-/* ============== Table Style =============== */
+/* Tables */
 .table-wrap {
     overflow-x: auto;
 }
@@ -232,7 +245,7 @@ table {
 
 th,
 td {
-    padding: 12px 10px;
+    padding: 11px 10px;
     text-align: left;
     border-bottom: 1px solid var(--border);
     vertical-align: middle;
@@ -248,11 +261,10 @@ th {
 .empty-text {
     text-align: center;
     color: var(--muted);
-    padding: 30px;
+    padding: 28px;
 }
 
-
-/* ============== Page Heading Style =============== */
+/* Page heading */
 .page-heading {
     margin-bottom: 20px;
 }
@@ -264,3 +276,11 @@ th {
 .page-heading p {
     color: var(--muted);
 }
+
+/* Simple helpers */
+.icon-primary { color: var(--primary); }
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-danger  { color: var(--danger); }
+.text-muted   { color: var(--muted); }
+.text-primary { color: var(--primary); }
