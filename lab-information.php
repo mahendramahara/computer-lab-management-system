@@ -115,12 +115,8 @@ try {
                     <div class="lab-information-out"><strong><?= (int)$lab['out_of_service'] ?></strong><small>Out of Service</small></div>
                 </div>
 
-                <div class="lab-information-bar" title="<?= $percent ?>% available">
-                    <span style="width: <?= $percent ?>%"></span>
-                </div>
-
                 <div class="lab-information-foot">
-                    <small><strong><?= $percent ?>%</strong> computers currently available</small>
+                    <small>Available: <strong><?= (int)$lab['available'] ?> / <?= (int)$lab['total'] ?></strong> (<?= $percent ?>%)</small>
                     <div class="lab-information-actions">
                         <a href="computers.php?lab=<?= $lab['id'] ?>" class="btn btn-light btn-sm">
                             <i class="fa-solid fa-desktop"></i> View Computers

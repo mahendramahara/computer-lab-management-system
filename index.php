@@ -40,12 +40,17 @@ $notifications = getRows($conn,
     "SELECT * FROM notifications ORDER BY created_at DESC LIMIT 5"
 );
 
-// Donut chart percentages
-$availablePct   = $totalComputers ? round($available / $totalComputers * 100) : 0;
-$maintenancePct = $totalComputers ? round($underMaintenance / $totalComputers * 100) : 0;
-$outPct         = $totalComputers ? 100 - $availablePct - $maintenancePct : 0;
-$aStop          = $availablePct . '%';
-$mStop          = ($availablePct + $maintenancePct) . '%';
+// Status summary rows and percentages
+function statusPercent(int $count, int $total): int {
+    return $total > 0 ? (int) round(($count / $total) * 100) : 0;
+}
+
+$summaryRows = [
+    ['Available', $available, statusPercent($available, $totalComputers), 'text-success'],
+    ['In Use', $counts['in_use'], statusPercent($counts['in_use'], $totalComputers), 'text-primary'],
+    ['Under Maintenance', $underMaintenance, statusPercent($underMaintenance, $totalComputers), 'text-warning'],
+    ['Out of Service', $outOfService, statusPercent($outOfService, $totalComputers), 'text-danger'],
+];
 
 // Helpers
 function noticeClass(string $type): string {
@@ -192,34 +197,20 @@ include __DIR__ . '/includes/header.php';
         </div>
 
         <div class="card">
-            <div class="card-title"><span>System Status Overview</span></div>
+            <div class="card-title"><span>System Status Summary</span></div>
 
-            <div class="index-status">
-                <div class="index-donut" style="--a:<?= $aStop ?>; --m:<?= $mStop ?>;">
-                    <div>
-                        <strong><?= $totalComputers ?></strong>
-                        <small>Computers</small>
-                    </div>
-                </div>
-
-                <ul class="index-legend">
-                    <li>
-                        <span class="index-dot index-dot-success"></span>
-                        Available (<?= $available ?>)
-                        <b><?= $availablePct ?>%</b>
+            <ul class="summary-list">
+                <?php foreach ($summaryRows as [$label, $count, $pct, $colorClass]): ?>
+                    <li class="summary-row">
+                        <span><?= $label ?></span>
+                        <span><strong class="<?= $colorClass ?>"><?= $count ?></strong> <small>(<?= $pct ?>%)</small></span>
                     </li>
-                    <li>
-                        <span class="index-dot index-dot-warning"></span>
-                        Under Maintenance (<?= $underMaintenance ?>)
-                        <b><?= $maintenancePct ?>%</b>
-                    </li>
-                    <li>
-                        <span class="index-dot index-dot-danger"></span>
-                        Out of Service (<?= $outOfService ?>)
-                        <b><?= $outPct ?>%</b>
-                    </li>
-                </ul>
-            </div>
+                <?php endforeach; ?>
+                <li class="summary-row summary-total">
+                    <span>Total Computers</span>
+                    <span><strong><?= $totalComputers ?></strong> <small>(<?= $totalComputers > 0 ? 100 : 0 ?>%)</small></span>
+                </li>
+            </ul>
         </div>
 
     </div>

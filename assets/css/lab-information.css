@@ -70,25 +70,12 @@
 .lab-information-maintenance strong { color: var(--info); }
 .lab-information-out strong         { color: var(--danger); }
 
-/* Progress bar */
-.lab-information-bar {
-    height: 8px;
-    overflow: hidden;
-    border-radius: 10px;
-    background: var(--border);
-}
-
-.lab-information-bar span {
-    display: block;
-    height: 100%;
-    background: var(--success);
-}
-
 .lab-information-foot {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
     gap: 10px;
     flex-wrap: wrap;
 }

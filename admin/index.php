@@ -78,20 +78,22 @@ try {
 
 $totalComputers  = array_sum($counts);
 $pctAvailable    = $totalComputers > 0 ? round(($counts['available'] / $totalComputers) * 100) : 0;
+$pctInUse        = $totalComputers > 0 ? round(($counts['in_use'] / $totalComputers) * 100) : 0;
 $pctMaintenance  = $totalComputers > 0 ? round(($counts['under_maintenance'] / $totalComputers) * 100) : 0;
-$pctOutOfService = $totalComputers > 0 ? max(0, 100 - $pctAvailable - $pctMaintenance) : 0;
+$pctOutOfService = $totalComputers > 0 ? round(($counts['out_of_service'] / $totalComputers) * 100) : 0;
 
-$stopGreen  = $pctAvailable;
-$stopOrange = $stopGreen + $pctMaintenance;
-$donutGrad  = $totalComputers > 0
-    ? "var(--success) 0% {$stopGreen}%, var(--warning) {$stopGreen}% {$stopOrange}%, var(--danger) {$stopOrange}% 100%"
-    : "var(--border) 0% 100%";
+$summaryRows = [
+    ['Available', $counts['available'], $pctAvailable, 'text-success'],
+    ['In Use', $counts['in_use'], $pctInUse, 'text-primary'],
+    ['Under Maintenance', $counts['under_maintenance'], $pctMaintenance, 'text-warning'],
+    ['Out of Service', $counts['out_of_service'], $pctOutOfService, 'text-danger'],
+];
 ?>
 
 <section class="admin-welcome-banner">
     <div class="banner-content">
         <h2>Welcome Back, <?= htmlspecialchars($adminName) ?></h2>
-        <p>Overview of campus computer labs, fault reports, and maintenance.</p>
+        <p>Simple overview of campus computers, fault reports, and maintenance.</p>
     </div>
 </section>
 
@@ -138,41 +140,28 @@ $donutGrad  = $totalComputers > 0
 </section>
 
 <section class="dashboard-row-middle">
+    <!-- Plain number summary instead of chart -->
     <div class="dashboard-card">
         <div class="card-header-flex">
             <div class="card-title-group">
-                <i class="fa-solid fa-chart-pie card-title-icon"></i>
-                <span class="card-title-text">Computer Status Overview</span>
+                <i class="fa-solid fa-list-check card-title-icon"></i>
+                <span class="card-title-text">Computer Status Summary</span>
             </div>
             <a href="computers.php" class="card-link-action">Manage Computers</a>
         </div>
 
-        <div class="donut-chart-layout">
-            <div class="donut-chart-graphic" style="background: conic-gradient(<?= $donutGrad ?>)">
-                <div class="donut-center-circle">
-                    <strong><?= $totalComputers ?></strong>
-                    <small>Total</small>
-                </div>
-            </div>
-
-            <ul class="donut-legend-list">
-                <li>
-                    <span class="legend-dot dot-success"></span>
-                    <span>Available</span>
-                    <span class="legend-val"><?= $counts['available'] ?> (<?= $pctAvailable ?>%)</span>
+        <ul class="summary-list">
+            <?php foreach ($summaryRows as [$label, $count, $pct, $colorClass]): ?>
+                <li class="summary-row">
+                    <span><?= $label ?></span>
+                    <span><strong class="<?= $colorClass ?>"><?= $count ?></strong> <small>(<?= $pct ?>%)</small></span>
                 </li>
-                <li>
-                    <span class="legend-dot dot-warning"></span>
-                    <span>Under Maintenance</span>
-                    <span class="legend-val"><?= $counts['under_maintenance'] ?> (<?= $pctMaintenance ?>%)</span>
-                </li>
-                <li>
-                    <span class="legend-dot dot-danger"></span>
-                    <span>Out of Service</span>
-                    <span class="legend-val"><?= $counts['out_of_service'] ?> (<?= $pctOutOfService ?>%)</span>
-                </li>
-            </ul>
-        </div>
+            <?php endforeach; ?>
+            <li class="summary-row summary-total">
+                <span>Total Computers</span>
+                <span><strong><?= $totalComputers ?></strong> <small>(<?= $totalComputers > 0 ? 100 : 0 ?>%)</small></span>
+            </li>
+        </ul>
     </div>
 
     <div class="quick-actions-card">
@@ -191,6 +180,9 @@ $donutGrad  = $totalComputers > 0
             </a>
             <a href="fault-reports.php" class="quick-action-btn">
                 <i class="fa-solid fa-clipboard-list"></i> Review Fault Reports
+            </a>
+            <a href="notifications.php" class="quick-action-btn">
+                <i class="fa-solid fa-bullhorn"></i> Post Announcement
             </a>
         </div>
     </div>
@@ -298,25 +290,20 @@ $donutGrad  = $totalComputers > 0
             <?php if (empty($labs)): ?>
                 <p class="empty-text">No labs found.</p>
             <?php endif; ?>
-            <?php foreach ($labs as $idx => $lab): ?>
+            <?php foreach ($labs as $lab): ?>
                 <?php
                 $tot = (int) $lab['total_computers'];
                 $avl = (int) $lab['available_computers'];
-                $pct = $tot > 0 ? round(($avl / $tot) * 100) : 0;
-                $barClass = ($idx === 0) ? 'bar-green' : 'bar-blue';
                 ?>
                 <div class="lab-dist-item">
                     <div class="lab-dist-head">
                         <i class="fa-solid fa-desktop lab-item-icon"></i>
                         <div class="lab-item-meta">
                             <strong><?= htmlspecialchars($lab['lab_name']) ?></strong>
-                            <span><?= $tot ?> Total</span>
+                            <span><?= $tot ?> Total Computers</span>
                         </div>
                     </div>
-                    <div class="lab-available-label"><?= $avl ?> Available</div>
-                    <div class="lab-progress-bar">
-                        <span class="progress-fill <?= $barClass ?>" style="width: <?= $pct ?>%;"></span>
-                    </div>
+                    <div class="lab-available-label text-success"><?= $avl ?> Available</div>
                 </div>
             <?php endforeach; ?>
         </div>

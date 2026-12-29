@@ -334,6 +334,10 @@
     margin-bottom: 20px;
 }
 
+.stat-cards-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
 .stat-card {
     background: var(--white);
     border: 1px solid var(--border);
@@ -441,94 +445,30 @@
     margin-bottom: 20px;
 }
 
-/* Donut Chart */
-.donut-chart-layout {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-}
-
-.donut-chart-graphic {
-    width: 144px;
-    height: 144px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.donut-center-circle {
-    width: 94px;
-    height: 94px;
-    background: var(--white);
-    border-radius: 50%;
+/* Simple row-wise summary list */
+.summary-list {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
 }
 
-.donut-center-circle strong {
-    font-size: 24px;
-    line-height: 1;
-}
-
-.donut-legend-list {
-    flex: 1;
+.summary-row {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.donut-legend-list li {
-    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    font-size: 13px;
+    padding: 10px 4px;
+    border-top: 1px solid #eceee9;
+    font-size: 13.5px;
 }
 
-.legend-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
+.summary-row:first-child {
+    border-top: none;
 }
 
-.dot-primary { background: var(--primary); }
-.dot-info    { background: var(--info); }
-.dot-success { background: var(--success); }
-.dot-warning { background: var(--warning); }
-.dot-danger  { background: var(--danger); }
-
-.legend-val {
-    margin-left: auto;
+.summary-total {
     font-weight: 600;
+    border-top: 2px solid #b4bab4;
+    padding-top: 12px;
 }
-
-/* Simple Line Chart */
-.chart-legend-keys {
-    display: flex;
-    gap: 14px;
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.chart-legend-keys span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.chart-key-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-}
-
-.chart-grid-line { stroke: #e8eae6; stroke-width: 1; }
-.chart-axis-label { fill: var(--muted); font-size: 11px; text-anchor: end; }
-.chart-day-label { fill: var(--muted); font-size: 11.5px; }
 
 /* Quick Actions Card */
 .quick-actions-card {
@@ -539,13 +479,12 @@
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
-    justify-content: center;
 }
 
 .quick-btn-group {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
 .quick-action-btn {
@@ -673,27 +612,9 @@
 }
 
 .lab-available-label {
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
-    margin-bottom: 5px;
 }
-
-.lab-progress-bar {
-    width: 100%;
-    height: 6px;
-    background: var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    display: block;
-    height: 100%;
-    border-radius: 10px;
-}
-
-.bar-green { background: var(--success); }
-.bar-blue  { background: var(--primary); }
 
 /* Activity Feed */
 .activity-feed-list {
@@ -1193,9 +1114,6 @@
     .stat-cards-grid,
     .lab-dist-grid {
         grid-template-columns: 1fr;
-    }
-    .donut-chart-layout {
-        flex-direction: column;
     }
     .admin-content {
         padding: 16px;
