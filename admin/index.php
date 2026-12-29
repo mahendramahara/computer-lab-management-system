@@ -192,6 +192,9 @@ $donutGrad  = $totalComputers > 0
             <a href="fault-reports.php" class="quick-action-btn">
                 <i class="fa-solid fa-clipboard-list"></i> Review Fault Reports
             </a>
+            <a href="notifications.php" class="quick-action-btn">
+                <i class="fa-solid fa-bullhorn"></i> Post Announcement
+            </a>
         </div>
     </div>
 </section>

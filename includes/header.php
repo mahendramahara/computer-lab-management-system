@@ -38,8 +38,11 @@
                 $stmtUnread->close();
             } catch (Exception $e) {}
             ?>
-            <a href="<?= BASE_URL ?>notifications.php" class="topbar-bell <?= $unreadCount > 0 ? 'has-unread' : '' ?>" title="Notifications">
+            <a href="<?= BASE_URL ?>notifications.php" class="topbar-bell" title="Notifications">
                 <i class="fa-regular fa-bell"></i>
+                <?php if ($unreadCount > 0): ?>
+                    <span class="bell-badge" id="topbarBellBadge"><?= $unreadCount > 99 ? '99+' : $unreadCount ?></span>
+                <?php endif; ?>
             </a>
 
             <div class="topbar-user" id="userMenu">

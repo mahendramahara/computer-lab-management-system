@@ -64,11 +64,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
                     }
 
-                    // Update topbar bell indicator if count reaches 0
-                    var topbarBell = document.querySelector('.topbar-bell');
+                    // Update topbar bell count badge
+                    var bellBadge = document.getElementById('topbarBellBadge');
                     var remainingUnread = document.querySelectorAll('.notifications-item.unread').length;
-                    if (topbarBell && remainingUnread === 0) {
-                        topbarBell.classList.remove('has-unread');
+                    if (bellBadge) {
+                        if (remainingUnread > 0) {
+                            bellBadge.textContent = remainingUnread > 99 ? '99+' : remainingUnread;
+                        } else {
+                            bellBadge.remove();
+                        }
                     }
                 }
             })

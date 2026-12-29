@@ -150,6 +150,9 @@
 
 .topbar-bell {
     position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
     color: var(--text);
     font-size: 18px;
     display: inline-flex;
@@ -157,16 +160,27 @@
     justify-content: center;
 }
 
-.topbar-bell.has-unread::after {
-    content: '';
+.topbar-bell:hover {
+    background: var(--bg);
+}
+
+.bell-badge {
     position: absolute;
-    top: -2px;
-    right: -3px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
+    top: 2px;
+    right: 2px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 10px;
     background: var(--danger);
-    border: 2px solid var(--white);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--white);
 }
 
 .topbar-user {

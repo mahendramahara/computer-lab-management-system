@@ -539,13 +539,12 @@
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
-    justify-content: center;
 }
 
 .quick-btn-group {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
 .quick-action-btn {

@@ -6,8 +6,9 @@ $menu = [
     'reports'     => ['fault-reports.php', 'fa-shield-halved', 'Fault Reports', true],
     'maintenance' => ['maintenance.php', 'fa-screwdriver-wrench', 'Maintenance', false],
     'users'       => ['users.php', 'fa-user-group', 'User Management', false],
-    'analytics'   => ['analytics.php', 'fa-chart-column', 'Reports & Analytics', false],
-    'settings'    => ['settings.php', 'fa-gear', 'Settings', false],
+    'analytics'     => ['analytics.php', 'fa-chart-column', 'Reports & Analytics', false],
+    'notifications' => ['notifications.php', 'fa-bullhorn', 'Announcements', false],
+    'settings'      => ['settings.php', 'fa-gear', 'Settings', false],
 ];
 ?>
 <aside class="admin-sidebar" id="adminSidebar">
